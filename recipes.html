@@ -14,16 +14,15 @@ body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system
 header{background:linear-gradient(135deg,#581027,#8b2942);color:#fff;padding:34px 22px 28px}
 header .wrap,main,.footer{max-width:1100px;margin:auto}
 .eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:.78rem;opacity:.85}
+.headtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+.lang-switch{position:static;display:inline-flex;gap:2px;padding:3px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.45);border-radius:999px;box-shadow:none}
+.lang-switch a,.lang-switch .active{display:inline-flex;align-items:center;min-height:32px;padding:4px 14px;border-radius:999px;font-size:.85rem;line-height:1.2;text-decoration:none}
+.lang-switch a{color:#fff;border:none}
+.lang-switch a:hover{background:rgba(255,255,255,.24)}
+.lang-switch a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.lang-switch .active{background:#fff;color:var(--wine);font-weight:700}
 h1{font-size:clamp(1.7rem,4vw,2.6rem);margin:.25em 0}
 header p{margin:.3em 0;color:#f4e7e9}
-.titlerow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
-.langswitch{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:3px;background:rgba(255,255,255,.12);font-size:.85rem}
-.langswitch a,.langswitch .current{display:inline-flex;align-items:center;min-height:32px;padding:4px 14px;border-radius:999px;text-decoration:none;line-height:1.2}
-.langswitch a{color:#fff}
-.langswitch a:hover{background:rgba(255,255,255,.22)}
-.langswitch a:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.langswitch .current{background:#fffdf9;color:var(--wine);font-weight:700}
-.langswitch .sep{color:rgba(255,255,255,.65);padding:0 1px}
 nav{position:sticky;top:0;z-index:20;background:#fffdf9;border-bottom:1px solid var(--line);padding:10px 16px;box-shadow:0 3px 12px #0000000a}
 .navstack{max-width:1100px;margin:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .navgroup{font-size:.85rem;font-weight:700;color:var(--forest);padding:0 4px 0 2px}
@@ -84,7 +83,7 @@ footer{background:#eee6dc;padding:22px 20px;color:#5f574f;font-size:.88rem}
   figure img.zoomable.enlarged{max-height:340px}
 }
 @media print{
-  nav,.langswitch{display:none}
+  nav,.lang-switch{display:none}
   body{background:#fff}
   header{background:#fff;color:#000;border-bottom:2px solid #74152e}
   header p{color:#333}
@@ -96,13 +95,13 @@ footer{background:#eee6dc;padding:22px 20px;color:#5f574f;font-size:.88rem}
 </head>
 <body>
 <header><div class="wrap">
+<div class="headtop">
 <div class="eyebrow">Recipes · Home Cooking</div>
-<div class="titlerow">
-<h1>Recipes｜食譜</h1>
-<span class="langswitch" aria-label="Language｜語言"><a href="recipes-en.html" hreflang="en" onclick="this.href='recipes-en.html'+location.hash">EN</a><span class="sep" aria-hidden="true">|</span><span class="current" aria-current="true">中文</span></span>
+<nav class="lang-switch" aria-label="Language / 語言"><a href="recipes-en.html" hreflang="en" lang="en" onclick="this.href='recipes-en.html'+location.hash">EN</a><span class="active" aria-current="page">中文</span></nav>
 </div>
-<p style="max-width:860px">Fermentation recipes are much more forgiving than baking recipes, which usually call for precise measurements of every ingredient. Fermentation is affected by its surroundings, and conditions such as temperature and humidity differ from household to household, so the result may vary each time. With a little practice and experimentation, you&rsquo;ll gradually get the hang of it and learn the tricks of the trade. There are also plenty of recipes and shared experience online to refer to.</p>
-<p style="max-width:860px">發酵食譜比烘焙食譜靈活得多，烘焙往往要求每種材料都精確量測。發酵過程受周圍環境影響，溫度和濕度等條件每家各不相同，因此每次的結果都可能不同。只要多練習、多嘗試，你會逐漸上手，學會其中的訣竅。網路上也有許多食譜和經驗分享可供參考。</p>
+<h1>Recipes｜食譜</h1>
+<p>Fermentation recipes are much more forgiving than baking recipes, which usually call for precise measurements of every ingredient. Fermentation is affected by its surroundings, and conditions such as temperature and humidity differ from household to household, so the result may vary each time. With a little practice and experimentation, you&rsquo;ll gradually get the hang of it and learn the tricks of the trade. There are also plenty of recipes and shared experience online to refer to.</p>
+<p>發酵食譜比烘焙食譜靈活得多，烘焙往往要求每種材料都精確量測。發酵過程受周圍環境影響，溫度和濕度等條件每家各不相同，因此每次的結果都可能不同。只要多練習、多嘗試，你會逐漸上手，學會其中的訣竅。網路上也有許多食譜和經驗分享可供參考。</p>
 </div></header>
 
 <nav aria-label="食譜導覽"><div class="navstack">
@@ -195,14 +194,6 @@ footer{background:#eee6dc;padding:22px 20px;color:#5f574f;font-size:.88rem}
 </div>
 </section>
 
-<section id="references">
-<div class="sectionhead"><h2>REFERENCES｜參考</h2></div>
-<div class="feature" style="margin-top:0">
-<p>This is based on my own experience making natto; the measurements, ratios, timing, and temperature are all flexible. You&rsquo;ll find many Instant Pot recipes on YouTube for reference.</p>
-<p style="margin-top:8px">這是我的納豆製作經驗；份量、比例、時間和溫度都可以彈性調整。YouTube 上有許多 Instant Pot 食譜可供參考。</p>
-</div>
-</section>
-
 <section id="kombucha">
 <div class="sectionhead"><h2>2. KOMBUCHA｜康普茶</h2></div>
 
@@ -227,7 +218,7 @@ footer{background:#eee6dc;padding:22px 20px;color:#5f574f;font-size:.88rem}
 <div class="desc"><p>Add 1 cup of starter tea (i.e., 1 cup of kombucha from the previous batch) and the SCOBY. The starter kombucha is added for one reason only: to lower the pH (acidify the tea) and prevent unwanted bacteria from growing and spoiling it.</p><p style="margin-top:8px">加入 1 杯 starter tea（即上一批的 1 杯康普茶） 和 SCOBY。加入 starter kombucha 的唯一原因，是降低 pH 值（讓茶變酸），防止雜菌生長、茶變壞。</p><p style="margin-top:8px">Mold contamination is one of the most common problems beginners run into when making kombucha at home.</p><p style="margin-top:8px">黴菌污染是初學者在家裡做康普茶時最常遇到的問題之一。</p><p style="margin-top:8px">Not enough acidity is the most common cause of mold.</p><p style="margin-top:8px">酸度不足是長黴最常見的原因。</p></div></div>
 
 <div class="item"><div class="itemtop"><span class="name"><span class="stepnum">4</span>Ferment｜發酵</span><span class="cat">7–10 days</span></div>
-<div class="desc"><p>Cover the jar with a clean cloth or paper towel and secure it with a rubber band. Ferment at 70–85°F (21–29°C) for 7–10 days. Start tasting around day 5, and stop when it&rsquo;s slightly tart but not too sweet. (The temperature range is a reference.)</p><p style="margin-top:8px">用乾淨的布或紙巾蓋住瓶口，以橡皮筋固定。在 70–85°F（21–29°C）發酵 7–10 天。約第 5 天開始試味——當味道微酸、不太甜時即可停止。（溫度範圍僅供參考。）</p><p style="margin-top:8px">The longer the kombucha ferments, the more sugar is converted into acid, and the tea becomes more sour. Adjust the fermentation time to suit your taste.</p><p style="margin-top:8px">康普茶發酵越久，越多糖轉化為酸，茶也會越酸。請依你的口味調整發酵時間。</p><p style="margin-top:8px">Leave it on the counter; do not put the SCOBY in kombucha in the refrigerator.</p><p style="margin-top:8px">放在檯面上即可；不要把浸在康普茶裡的 SCOBY 放冰箱。</p></div></div>
+<div class="desc"><p>Cover the jar with a clean cloth or paper towel and secure it with a rubber band. Ferment at 70–85°F (21–29°C) for 7–10 days. Start tasting around day 5, and stop when it&rsquo;s slightly tart but not too sweet. (The temperature range is a reference.)</p><p style="margin-top:8px">用乾淨的布或紙巾蓋住瓶口，以橡皮筋固定。在 70–85°F（21–29°C）發酵 7–10 天。約第 5 天開始試味——當味道微酸、不太甜時即可停止。（溫度範圍僅供參考。）</p><p style="margin-top:8px">The longer the kombucha ferments, the more sugar is converted into acid, and the tea becomes more sour. Adjust the fermentation time to suit your taste.</p><p style="margin-top:8px">康普茶發酵越久，越多糖轉化為酸，茶也會越酸。請依你的口味調整發酵時間。</p><p style="margin-top:8px">Leave it on the counter; do not refrigerate your SCOBY. Cold temperatures can cause the yeast and bacteria to go dormant or die, and the culture may not recover well later.</p><p style="margin-top:8px">放在檯面上即可；不要把 SCOBY 放冰箱。低溫會使酵母和細菌休眠或死亡，菌種之後可能無法很好地恢復。</p></div></div>
 
 <div class="item"><div class="itemtop"><span class="name"><span class="stepnum">5</span>Bottle and Save the Starter｜裝瓶並保留 starter</span></div>
 <div class="desc"><p>Once the kombucha tastes the way you like it, pour the tea into a glass container. Make sure to save 1 cup of kombucha for the next batch.</p><p style="margin-top:8px">當康普茶的味道合你的口味時，把茶倒入玻璃容器。記得保留 1 杯康普茶，作為下一批的 starter。</p><p style="margin-top:8px">Refrigerate the finished kombucha to stop fermentation. If the tea is left on the counter, you might see a new SCOBY form.</p><p style="margin-top:8px">把做好的康普茶放冰箱，停止發酵。如果茶留在檯面上，你可能會看到新的 SCOBY 形成。</p></div></div>
@@ -235,8 +226,8 @@ footer{background:#eee6dc;padding:22px 20px;color:#5f574f;font-size:.88rem}
 
 <div class="feature">
 <p class="big">Notes｜備註</p>
-<p style="margin-top:8px">Kombucha (and water kefir, too) ferments more slowly in cold weather, or may even stop altogether, because the bacteria and yeast in the SCOBY become less active below about 68°F (20°C).</p>
-<p style="margin-top:8px">康普茶（水克菲爾也一樣）在寒冷天氣會減慢甚至停止發酵，因為 SCOBY 裡的細菌和酵母在約 68°F（20°C）以下活性會降低。</p>
+<p style="margin-top:8px">Kombucha ferments more slowly in cold weather, or may even stop altogether, because the bacteria and yeast in the SCOBY become less active below about 68°F (20°C).</p>
+<p style="margin-top:8px">康普茶在寒冷天氣會減慢甚至停止發酵，因為 SCOBY 裡的細菌和酵母在約 68°F（20°C）以下活性會降低。</p>
 <p style="margin-top:8px">Leave it on the counter when you travel; just make sure to add more sweet tea before you leave.</p>
 <p style="margin-top:8px">旅行時就放在檯面上；出發前記得多加一些甜茶。</p>
 <p style="margin-top:8px">You can do a second fermentation to add flavor; there are many recipes online.</p>
@@ -257,13 +248,26 @@ footer{background:#eee6dc;padding:22px 20px;color:#5f574f;font-size:.88rem}
 <section id="kefir">
 <div class="sectionhead"><h2>3. Kefir｜克菲爾</h2></div>
 <div class="feature" style="margin-top:0">
-<p>Milk Kefir 克菲爾 <a href="../mypage/mydoc/Milk_Kefir_Unleashed_2023P.pdf" target="_blank" rel="noopener">Open PDF</a></p>
+<p>Milk Kefir <a href="../mypage/mydoc/Milk_Kefir_Unleashed_2023P.pdf" target="_blank" rel="noopener">Open PDF</a>｜克菲爾</p>
+<p style="margin-top:8px">Soy Milk Kefir: Milk kefir grains can ferment soy milk. The smell and flavour might not appeal to many people. The grains do not seem to grow in soy milk.</p>
+<p style="margin-top:8px">豆奶克菲爾：牛奶克菲爾菌粒可以發酵豆奶。其氣味和風味可能不討許多人喜歡。菌粒在豆奶中似乎不會生長。</p>
+</div>
+<div class="feature">
+<p class="big">Notes｜備註</p>
+<p style="margin-top:8px">When you travel, put the kefir grains in enough milk and refrigerate them (I use a Ball 32 oz wide-mouth mason jar); fermentation will slow down. My kefir grains in milk survived in the fridge for more than two months.</p>
+<p style="margin-top:8px">旅行時，把克菲爾菌粒放在足夠的牛奶中，放入冰箱（我用 Ball 32 oz 寬口梅森罐）；發酵會變慢。我的克菲爾菌粒泡在牛奶裡，在冰箱中存活了兩個多月。</p>
+</div>
+</section>
+
+<section id="references">
+<div class="sectionhead"><h2>REFERENCES｜參考</h2></div>
+<div class="feature" style="margin-top:0">
+<p>This page records my own experience of fermentation. I always try to understand the science behind fermentation. I test and experiment, and I am not bothered by precise measurements. YouTube and the Internet have plenty of fermentation recipes; they are good references.</p>
+<p style="margin-top:8px">這一頁記錄我自己的發酵經驗。我總是試著理解發酵背後的科學。我不斷測試和實驗，不拘泥於精確的量測。YouTube 和網路上有許多發酵食譜，都是很好的參考。</p>
 </div>
 </section>
 
 </main>
-
-<footer><div class="footer">Recipes｜食譜 — 1. Natto (Instant Pot)｜納豆：Bean 功能煮豆 15–20 分鐘，發酵 20 小時，室溫隔夜或冷藏至少 1 日熟成。2. Kombucha｜康普茶：70–85°F（21–29°C）發酵 7–10 天。</div></footer>
 <script>
 (function(){
   var img=document.querySelector('figure img.zoomable');
